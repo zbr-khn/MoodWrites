@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawer_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/theme_lightest">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/theme_lightest">
+
+        <include
+            android:id="@+id/custom_toolbar"
+            layout="@layout/custom_toolbar" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="8dp">
+
+            <RelativeLayout
+                android:id="@+id/fakeSearchContainer"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/fake_search_background"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/searchIcon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/theme_dark" />
+
+                <TextView
+                    android:id="@+id/fakeSearchHint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@id/searchIcon"
+                    android:layout_marginStart="12dp"
+                    android:layout_centerVertical="true"
+                    android:text="Search archived notes..."
+                    android:textColor="@color/theme_dark"
+                    android:textSize="16sp" />
+            </RelativeLayout>
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/searchView"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/searchview_background"
+                android:visibility="gone"
+                android:iconifiedByDefault="false"
+                android:queryHint="Search archived notes..."
+                android:layout_gravity="center"
+                android:layout_margin="0dp"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:clickable="true"
+                android:elevation="6dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"/>
+        </FrameLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewArchive"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="8dp"
+            android:clipToPadding="false"
+            android:scrollbars="vertical" />
+
+        <TextView
+            android:id="@+id/emptyArchiveText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No archived notes"
+            android:textColor="@color/theme_dark"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:visibility="gone"
+            android:padding="16dp" />
+    </LinearLayout>
+
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/nav_view"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="@color/theme_lightest"
+        app:menu="@menu/drawer_menu"
+        app:itemTextColor="@color/nav_text"
+        app:itemIconTint="@color/nav_icon"
+        app:headerLayout="@layout/nav_header" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

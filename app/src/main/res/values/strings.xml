@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">MoodWrites</string>
+    <string name="navigation_drawer_open"><![CDATA[<string name=\"navigation_drawer_open\">Open navigation drawer</string>]]></string>
+    <string name="navigation_drawer_close"><![CDATA[<string name=\"navigation_drawer_close\">Close navigation drawer</string>]]></string>
+</resources>

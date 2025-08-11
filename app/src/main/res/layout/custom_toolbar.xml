@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/customToolbarContainer"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:background="@color/theme_medium"
+    android:paddingHorizontal="12dp"
+    android:elevation="4dp">
+
+    <!-- Normal Mode -->
+    <RelativeLayout
+        android:id="@+id/toolbarNormal"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible">
+
+        <ImageView
+            android:id="@+id/drawerIcon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_menu"
+            android:contentDescription="Menu"
+            app:tint="@color/theme_dark" />
+
+        <TextView
+            android:id="@+id/appTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/drawerIcon"
+            android:layout_marginStart="12dp"
+            android:layout_centerVertical="true"
+            android:text="MoodWrites"
+            android:textSize="20sp"
+            android:textColor="@color/theme_dark"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/viewToggleButton"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_view_grid"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Toggle View"
+            app:tint="@color/theme_dark" />
+    </RelativeLayout>
+
+    <!-- Selection Mode -->
+    <RelativeLayout
+        android:id="@+id/toolbarSelection"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/selectionCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:text="0 selected"
+            android:textColor="@color/theme_dark"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/btnSelectAll"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginStart="8dp"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_select_all"
+            android:contentDescription="Select All"
+            app:tint="@color/theme_dark" />
+
+        <ImageView
+            android:id="@+id/btnPin"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_toStartOf="@id/btnSelectAll"
+            android:layout_marginEnd="8dp"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_pin"
+            android:contentDescription="Pin/Unpin"
+            app:tint="@color/theme_dark" />
+
+        <!-- Archive button -->
+        <ImageView
+            android:id="@+id/btnArchive"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_toStartOf="@id/btnPin"
+            android:layout_marginEnd="8dp"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_archive"
+            android:contentDescription="Archive"
+            app:tint="@color/theme_dark" />
+
+        <!-- Recover button -->
+        <ImageView
+            android:id="@+id/btnRecover"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_toStartOf="@id/btnArchive"
+            android:layout_marginEnd="8dp"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_recover"
+            android:contentDescription="Recover"
+            app:tint="@color/theme_dark" />
+
+        <ImageView
+            android:id="@+id/btnDelete"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_toStartOf="@id/btnRecover"
+            android:layout_marginEnd="8dp"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_delete"
+            android:contentDescription="Delete"
+            app:tint="@color/theme_dark" />
+
+        <ImageView
+            android:id="@+id/btnClose"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_toStartOf="@id/btnDelete"
+            android:layout_marginEnd="8dp"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_close"
+            android:contentDescription="Close"
+            app:tint="@color/theme_dark" />
+
+        <RelativeLayout
+            android:id="@+id/toolbarActions"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true" />
+    </RelativeLayout>
+</RelativeLayout>

@@ -1,0 +1,22 @@
+<resources>
+    <style name="Theme.MoodWrites" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#546E7A</item>
+        <item name="colorPrimaryDark">#37474F</item>
+        <item name="colorAccent">#90A4AE</item>
+        <item name="android:windowBackground">#FAFAFA</item>
+        <item name="android:textColor">#212121</item>
+    </style>
+
+    <style name="CustomPopupMenu" parent="Widget.AppCompat.PopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/popup_background</item>
+    </style>
+
+    <!-- Splash Theme -->
+    <style name="Theme.MoodWrites.Splash" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="windowSplashScreenBackground">@drawable/splash_screen_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_splash</item>
+        <item name="windowSplashScreenAnimationDuration">200</item>
+        <item name="postSplashScreenTheme">@style/Theme.MoodWrites</item>
+    </style>
+
+</resources>

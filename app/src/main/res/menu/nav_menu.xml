@@ -1,0 +1,14 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_notes"
+        android:title="Notes"
+        android:icon="@drawable/ic_notes"/>
+    <item
+        android:id="@+id/nav_archive"
+        android:title="Archived"
+        android:icon="@drawable/ic_archive"/>
+    <item
+        android:id="@+id/nav_bin"
+        android:title="Recycle Bin"
+        android:icon="@drawable/ic_delete"/>
+</menu>

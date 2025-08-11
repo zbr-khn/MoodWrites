@@ -1,0 +1,12 @@
+<resources>
+    <color name="theme_lightest">#EFF7D3</color>
+    <color name="theme_light">#CEDCC3</color>
+    <color name="theme_medium">#A7B99E</color>
+    <color name="theme_dark">#535A3B</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="nav_icon">#535A3B</color>
+    <color name="nav_text">#535A3B</color>
+
+</resources>
