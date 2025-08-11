@@ -17,6 +17,8 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import androidx.appcompat.widget.SearchView;
+
 import com.google.android.material.navigation.NavigationView;
 
 import java.util.List;
@@ -40,6 +42,9 @@ public class RecycleBinActivity extends AppCompatActivity
 
     private boolean isListView;
     private SharedPreferences prefs;
+
+    private View fakeSearchContainer;
+    private SearchView searchView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,6 +87,36 @@ public class RecycleBinActivity extends AppCompatActivity
         btnRecover = findViewById(R.id.btnRecover);
         btnDelete = findViewById(R.id.btnDelete);
         btnClose = findViewById(R.id.btnClose);
+
+        fakeSearchContainer = findViewById(R.id.fakeSearchContainer);
+        searchView = findViewById(R.id.searchView);
+
+        fakeSearchContainer.setOnClickListener(v -> {
+            fakeSearchContainer.setVisibility(View.GONE);
+            searchView.setVisibility(View.VISIBLE);
+            searchView.setIconified(false);
+            searchView.requestFocus();
+        });
+
+        searchView.setOnCloseListener(() -> {
+            searchView.setVisibility(View.GONE);
+            fakeSearchContainer.setVisibility(View.VISIBLE);
+            return true;
+        });
+
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                if (adapter != null) adapter.getFilter().filter(query);
+                return true;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                if (adapter != null) adapter.getFilter().filter(newText);
+                return true;
+            }
+        });
 
         updateLayoutManager();
         setupToolbarButtons();
@@ -165,7 +200,7 @@ public class RecycleBinActivity extends AppCompatActivity
             emptyBinText.setVisibility(View.GONE);
         }
 
-        adapter = new JournalEntryAdapter(recycleBinEntries, this, true, true);
+        adapter = new JournalEntryAdapter(recycleBinEntries, this, !isListView, true);
         adapter.setMultiSelectListener(this);
         adapter.setIsArchiveView(false);
         adapter.setIsBinView(true);

@@ -2,6 +2,7 @@ package com.example.moodwrites;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -41,6 +42,9 @@ public class MainActivity extends AppCompatActivity implements JournalEntryAdapt
 
     private TextView emptyView;
 
+    private View fakeSearchContainer;
+    private androidx.appcompat.widget.SearchView searchView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -65,6 +69,9 @@ public class MainActivity extends AppCompatActivity implements JournalEntryAdapt
         btnRecover = findViewById(R.id.btnRecover);
         btnDelete = findViewById(R.id.btnDelete);
         btnClose = findViewById(R.id.btnClose);
+
+        fakeSearchContainer = findViewById(R.id.fakeSearchContainer);
+        searchView = findViewById(R.id.searchView);
 
         btnRecover.setVisibility(View.GONE);
 
@@ -127,6 +134,42 @@ public class MainActivity extends AppCompatActivity implements JournalEntryAdapt
         btnClose.setOnClickListener(v -> {
             if (adapter != null) adapter.exitMultiSelectMode();
         });
+
+        fakeSearchContainer.setOnClickListener(v -> {
+            fakeSearchContainer.setVisibility(View.GONE);
+            searchView.setVisibility(View.VISIBLE);
+            searchView.setIconified(false);
+            searchView.requestFocus();
+        });
+
+        searchView.setOnCloseListener(() -> {
+            searchView.setVisibility(View.GONE);
+            fakeSearchContainer.setVisibility(View.VISIBLE);
+            return true;
+        });
+
+        searchView.setOnQueryTextListener(new androidx.appcompat.widget.SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                if (adapter != null) adapter.getFilter().filter(query);
+                return true;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                if (adapter != null) adapter.getFilter().filter(newText);
+                return true;
+            }
+        });
+
+        // Force SearchView input text color to black
+        int searchTextId = searchView.getContext().getResources()
+                .getIdentifier("android:id/search_src_text", null, null);
+        TextView searchText = searchView.findViewById(searchTextId);
+        if (searchText != null) {
+            searchText.setTextColor(Color.BLACK);
+            searchText.setHintTextColor(Color.DKGRAY);
+        }
 
         insertWelcomeNotesIfNeeded();
 

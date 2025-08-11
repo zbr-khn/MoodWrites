@@ -5,6 +5,8 @@ import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Filter;
+import android.widget.Filterable;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,7 +18,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class JournalEntryAdapter extends RecyclerView.Adapter<JournalEntryAdapter.ViewHolder> {
+public class JournalEntryAdapter extends RecyclerView.Adapter<JournalEntryAdapter.ViewHolder> implements Filterable {
 
     public interface MultiSelectListener {
         void onMultiSelectStart();
@@ -274,6 +276,39 @@ public class JournalEntryAdapter extends RecyclerView.Adapter<JournalEntryAdapte
     @Override
     public long getItemId(int position) {
         return journalList.get(position).getId();
+    }
+
+    @Override
+    public Filter getFilter() {
+        return new Filter() {
+            @Override
+            protected FilterResults performFiltering(CharSequence constraint) {
+                String query = constraint == null ? "" : constraint.toString().toLowerCase().trim();
+                List<JournalEntry> filteredList = new ArrayList<>();
+                if (query.isEmpty()) {
+                    filteredList.addAll(originalList);
+                } else {
+                    for (JournalEntry entry : originalList) {
+                        if (entry.getTitle().toLowerCase().contains(query) ||
+                                entry.getContent().toLowerCase().contains(query)) {
+                            filteredList.add(entry);
+                        }
+                    }
+                }
+                FilterResults results = new FilterResults();
+                results.values = filteredList;
+                results.count = filteredList.size();
+                return results;
+            }
+
+            @Override
+            protected void publishResults(CharSequence constraint, FilterResults results) {
+                journalList.clear();
+                //noinspection unchecked
+                journalList.addAll((List<JournalEntry>) results.values);
+                notifyDataSetChanged();
+            }
+        };
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {

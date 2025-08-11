@@ -40,6 +40,9 @@ public class ArchiveActivity extends AppCompatActivity implements JournalEntryAd
 
     private static final int REQUEST_CODE_EDIT_ENTRY = 1;
 
+    private View fakeSearchContainer;
+    private androidx.appcompat.widget.SearchView searchView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -62,6 +65,9 @@ public class ArchiveActivity extends AppCompatActivity implements JournalEntryAd
         btnRecover = findViewById(R.id.btnRecover);
         btnClose = findViewById(R.id.btnClose);
         btnArchive = findViewById(R.id.btnArchive);
+
+        fakeSearchContainer = findViewById(R.id.fakeSearchContainer);
+        searchView = findViewById(R.id.searchView);
 
         recyclerView.setLayoutManager(useCardLayout ? new GridLayoutManager(this, 2) : new LinearLayoutManager(this));
 
@@ -153,6 +159,32 @@ public class ArchiveActivity extends AppCompatActivity implements JournalEntryAd
             return false;
         });
 
+        fakeSearchContainer.setOnClickListener(v -> {
+            fakeSearchContainer.setVisibility(View.GONE);
+            searchView.setVisibility(View.VISIBLE);
+            searchView.setIconified(false);
+            searchView.requestFocus();
+        });
+
+        searchView.setOnCloseListener(() -> {
+            searchView.setVisibility(View.GONE);
+            fakeSearchContainer.setVisibility(View.VISIBLE);
+            return true;
+        });
+
+        searchView.setOnQueryTextListener(new androidx.appcompat.widget.SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                if (adapter != null) adapter.getFilter().filter(query);
+                return true;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                if (adapter != null) adapter.getFilter().filter(newText);
+                return true;
+            }
+        });
 
         refreshEntriesAsync();
     }

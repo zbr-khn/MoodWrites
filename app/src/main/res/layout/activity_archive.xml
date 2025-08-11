@@ -72,7 +72,7 @@
                 android:clickable="true"
                 android:elevation="6dp"
                 android:paddingStart="12dp"
-                android:paddingEnd="12dp"/>
+                android:paddingEnd="12dp" />
         </FrameLayout>
 
         <androidx.recyclerview.widget.RecyclerView

@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
-<g id="surface1">
-<path style="fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(32.549021%,35.294119%,23.137255%);stroke-opacity:1;stroke-miterlimit:4;" d="M 12 8 L 4 16 L 4 20 L 8 20 L 16 12 M 12 8 L 14.871094 5.128906 C 15.265625 4.734375 15.464844 4.535156 15.691406 4.464844 C 15.890625 4.398438 16.109375 4.398438 16.308594 4.464844 C 16.535156 4.535156 16.734375 4.734375 17.128906 5.128906 L 18.867188 6.867188 C 19.265625 7.265625 19.460938 7.460938 19.535156 7.691406 C 19.601562 7.890625 19.601562 8.109375 19.535156 8.308594 C 19.460938 8.539062 19.265625 8.734375 18.871094 9.128906 L 16 12 M 12 8 L 16 12 "/>
-</g>
-</svg>

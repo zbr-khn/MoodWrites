@@ -54,7 +54,7 @@
                     android:layout_toEndOf="@id/searchIcon"
                     android:layout_marginStart="12dp"
                     android:layout_centerVertical="true"
-                    android:text="Search your journal..."
+                    android:text="Search deleted notes..."
                     android:textColor="@color/theme_dark"
                     android:textSize="16sp" />
             </RelativeLayout>
@@ -63,12 +63,12 @@
                 android:id="@+id/searchView"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:layout_gravity="center"
-                android:layout_margin="0dp"
                 android:background="@drawable/searchview_background"
                 android:visibility="gone"
                 android:iconifiedByDefault="false"
                 android:queryHint="Search your journal..."
+                android:layout_gravity="center"
+                android:layout_margin="0dp"
                 android:focusable="true"
                 android:focusableInTouchMode="true"
                 android:clickable="true"
